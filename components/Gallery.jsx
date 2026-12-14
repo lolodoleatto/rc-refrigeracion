@@ -26,7 +26,7 @@ export default function Gallery({ items }) {
             <button onClick={() => setIdx(i)} aria-label={`Ampliar: ${w.alt}`}>
               <img src={w.src} alt={w.alt} loading="lazy" />
               <span className="works__cap">
-                <span className="works__tag">{String(i + 1).padStart(2, "0")} · {w.tag}</span>
+                <span className="works__tag">{w.tag}</span>
                 <span className="works__alt">{w.alt}</span>
               </span>
             </button>

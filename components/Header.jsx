@@ -5,25 +5,17 @@ import { nav, waLink } from "@/lib/site";
 import { WhatsAppIcon } from "./Icons";
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`header ${open ? "is-open" : ""}`}>
       <div className="container header__row">
         <a href="#inicio" className="header__brand" onClick={() => setOpen(false)}>
-          <Logo inverted={!scrolled || open} />
+          <Logo />
         </a>
         <nav className="header__nav" aria-label="Principal">
           {nav.map((n) => (
@@ -32,8 +24,8 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn btn--wa header__cta" href={waLink()} target="_blank" rel="noopener">
-          <WhatsAppIcon /> <span>Escribinos</span>
+        <a className="header__wa" href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp">
+          <WhatsAppIcon width="22" height="22" />
         </a>
         <button
           className="header__burger"
@@ -41,7 +33,7 @@ export default function Header() {
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span /><span />
+          <span /><span /><span />
         </button>
       </div>
     </header>
