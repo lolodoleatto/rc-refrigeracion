@@ -22,7 +22,7 @@ export default function Gallery({ items }) {
     <>
       <ul className="works__grid">
         {items.map((w, i) => (
-          <li key={w.src} className={`works__item ${w.span ? "works__item--" + w.span : ""}`} data-reveal>
+          <li key={w.src} className={`works__item ${w.span ? "works__item--" + w.span : ""}`} data-reveal style={{ "--i": i % 4 }}>
             <button onClick={() => setIdx(i)} aria-label={`Ampliar: ${w.alt}`}>
               <img src={w.src} alt={w.alt} loading="lazy" />
               <span className="works__cap">

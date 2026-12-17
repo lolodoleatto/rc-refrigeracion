@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import ScrollEffects from "@/components/ScrollEffects";
 import Logo from "@/components/Logo";
 import Gallery from "@/components/Gallery";
 import ServiceCards from "@/components/ServiceCards";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <ScrollEffects />
 
       <main>
         {/* ======================= HERO ======================= */}
@@ -44,17 +46,17 @@ export default function Home() {
             <h2 className="title title--center" data-reveal>
               Soluciones en <b>refrigeración industrial</b>
             </h2>
-            <ul className="industries" data-reveal>
-              {industries.map((i) => (
-                <li key={i}><CheckIcon /> {i}</li>
+            <ul className="industries" data-reveal="stagger">
+              {industries.map((i, n) => (
+                <li key={i} style={{ "--i": n }}><CheckIcon /> {i}</li>
               ))}
             </ul>
 
             <ServiceCards items={mainServices} />
 
             <div className="minis">
-              {services.map((s) => (
-                <article key={s.title} className="mini" data-reveal>
+              {services.map((s, n) => (
+                <article key={s.title} className="mini" data-reveal style={{ "--i": n % 4 }}>
                   <CornerArrow className="mini__arrow" />
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -72,7 +74,7 @@ export default function Home() {
         {/* ======================= BANNER ESPECIALISTAS ======================= */}
         <section className="band">
           <div className="container">
-            <div className="capsule" data-reveal>
+            <div className="capsule" data-reveal="zoom">
               <div className="capsule__text">
                 <h2>
                   Somos ESPECIALISTAS<br /> en <b>compresores BMC y Mycom</b>
@@ -85,7 +87,7 @@ export default function Home() {
                   Ver productos <ArrowIcon />
                 </a>
               </div>
-              <div className="capsule__img">
+              <div className="capsule__img" data-parallax>
                 <img src="/img/compresor-reparado.webp" alt="Compresor restaurado en el taller de RC" loading="lazy" />
               </div>
             </div>
@@ -95,21 +97,21 @@ export default function Home() {
         {/* ======================= POR QUÉ RC ======================= */}
         <section className="section why">
           <div className="container why__grid">
-            <h2 className="title" data-reveal>
+            <h2 className="title" data-reveal="left">
               ¿Por qué <b>elegir</b>
               <br />
               <span className="accent">RC REFRIGERACIÓN?</span>
             </h2>
             <div className="why__cards">
-              <article data-reveal>
+              <article data-reveal style={{ "--i": 0 }}>
                 <CornerArrow />
                 <p><b>Desde {site.since}</b> montando instalaciones de frío para frigoríficos, lácteas y plantas de todo el país.</p>
               </article>
-              <article data-reveal>
+              <article data-reveal style={{ "--i": 1 }}>
                 <CornerArrow />
                 <p><b>Responsabilidad ABSOLUTA</b> sobre cada trabajo, desde el montaje hasta la puesta en marcha.</p>
               </article>
-              <article data-reveal>
+              <article data-reveal style={{ "--i": 2 }}>
                 <CornerArrow />
                 <p><b>RAPIDEZ para resolver</b> los problemas de tu planta, aunque sean complejos.</p>
               </article>
@@ -120,31 +122,31 @@ export default function Home() {
         {/* ======================= CÓMO TRABAJAMOS ======================= */}
         <section className="detail">
           <div className="container detail__grid">
-            <div className="detail__photo" data-reveal>
+            <div className="detail__photo" data-reveal="img" data-parallax>
               <img src="/img/taller-soldadura.webp" alt="Soldador del equipo de RC trabajando en el taller" loading="lazy" />
             </div>
-            <div className="detail__body" data-reveal>
+            <div className="detail__body" data-reveal="right">
               <h2 className="title title--light">
                 Lo que no se ve <b>es lo que más dura</b>
               </h2>
-              <ul className="detail__list">
-                <li>
+              <ul className="detail__list" data-reveal="stagger">
+                <li style={{ "--i": 0 }}>
                   <CheckIcon />
                   <div><b>Soldadura con argón</b> por dentro y por fuera del caño, para que no se formen poros ni suciedad.</div>
                 </li>
-                <li>
+                <li style={{ "--i": 1 }}>
                   <CheckIcon />
                   <div><b>Barrido con aire</b> de toda la cañería antes de habilitar. La mugre del montaje no llega al compresor.</div>
                 </li>
-                <li>
+                <li style={{ "--i": 2 }}>
                   <CheckIcon />
                   <div><b>Control del aceite</b> en cada service. Si hay desgaste, te lo advertimos a tiempo.</div>
                 </li>
-                <li>
+                <li style={{ "--i": 3 }}>
                   <CheckIcon />
                   <div><b>Soldadura certificada</b> con radiografía, renovada cada 6 meses.</div>
                 </li>
-                <li>
+                <li style={{ "--i": 4 }}>
                   <CheckIcon />
                   <div><b>Higiene y seguridad</b> según el reglamento de cada planta, con estudios psicofísicos del personal al día.</div>
                 </li>
@@ -156,23 +158,23 @@ export default function Home() {
         {/* ======================= NÚMEROS ======================= */}
         <section className="section stats">
           <div className="container stats__grid">
-            <div className="stats__photo" data-reveal>
+            <div className="stats__photo" data-reveal="img" data-parallax>
               <img src="/img/taller-amolado.webp" alt="Integrante del equipo de RC en el taller" loading="lazy" />
             </div>
             <div className="stats__nums">
-              <div className="stat stat--pill" data-reveal>
-                <strong>+{years} años</strong>
+              <div className="stat stat--pill" data-reveal="zoom">
+                <strong>+<span data-count={years}>{years}</span> años</strong>
                 <span>de experiencia</span>
               </div>
-              <div className="stat" data-reveal>
-                <strong>6 meses</strong>
+              <div className="stat" data-reveal style={{ "--i": 1 }}>
+                <strong><span data-count="6">6</span> meses</strong>
                 <span>de garantía en montaje</span>
               </div>
-              <div className="stat" data-reveal>
-                <strong>8 rubros</strong>
+              <div className="stat" data-reveal style={{ "--i": 2 }}>
+                <strong><span data-count="8">8</span> rubros</strong>
                 <span>industriales atendidos</span>
               </div>
-              <div className="stat" data-reveal>
+              <div className="stat" data-reveal style={{ "--i": 3 }}>
                 <strong>Todo el país</strong>
                 <span>con equipo propio</span>
               </div>
@@ -196,21 +198,21 @@ export default function Home() {
         {/* ======================= PRODUCTOS ======================= */}
         <section id="productos" className="section">
           <div className="container products">
-            <div data-reveal>
+            <div data-reveal="left">
               <h2 className="title">
                 Compresores, repuestos <b>y materiales</b>
               </h2>
               <p className="lead">
                 Todo lo que lleva una instalación de frío industrial, con la marca y la medida que necesitás.
               </p>
-              <div className="products__photo">
+              <div className="products__photo" data-parallax>
                 <img src="/img/compresor-taller.webp" alt="Compresor armado sobre su base en el taller" loading="lazy" />
               </div>
             </div>
-            <div data-reveal>
-              <ul className="plist">
-                {products.map((p) => (
-                  <li key={p.name}>
+            <div data-reveal="right">
+              <ul className="plist" data-reveal="stagger">
+                {products.map((p, n) => (
+                  <li key={p.name} style={{ "--i": n }}>
                     <CheckIcon />
                     <div>
                       <b>{p.name}</b>
@@ -248,8 +250,8 @@ export default function Home() {
               Una empresa familiar de Rafaela que creció junto a sus clientes, obra tras obra.
             </p>
             <ol className="timeline">
-              {timeline.map((t) => (
-                <li key={t.year} data-reveal>
+              {timeline.map((t, n) => (
+                <li key={t.year} data-reveal style={{ "--i": n % 3 }}>
                   <span className="timeline__year">{t.year}</span>
                   <p>{t.text}</p>
                 </li>
@@ -261,7 +263,7 @@ export default function Home() {
         {/* ======================= CONTACTO ======================= */}
         <section id="contacto" className="section">
           <div className="container">
-            <div className="contact" data-reveal>
+            <div className="contact" data-reveal="zoom">
               <div className="contact__side">
                 <h2>
                   ¿Cómo podemos <b>ayudarte?</b>

@@ -8,7 +8,7 @@ export default function ServiceCards({ items }) {
   return (
     <div className="cards">
       {items.map((s, i) => (
-        <article key={s.title} className={`card ${open === i ? "is-open" : ""}`} data-reveal>
+        <article key={s.title} className={`card ${open === i ? "is-open" : ""}`} data-reveal style={{ "--i": i }}>
           <img src={s.img} alt="" loading="lazy" />
           <div className="card__shade" />
           <h3>{s.title}</h3>

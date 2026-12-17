@@ -19,7 +19,7 @@ Sitio hecho con **Next.js (React)**, exportado como página estática.
 | WhatsApp, dirección, servicios, productos, fotos de la galería, historia | `lib/site.js` |
 | Textos de cada sección                   | `app/page.jsx`             |
 | Colores y tipografías                    | `app/globals.css` (arriba, en `:root`) |
-| Logo (hoy es uno temporal)               | `components/Logo.jsx`      |
+| Logo                                     | `public/logo*.png`, `components/Logo.jsx` |
 | Fotos                                    | `public/img/`              |
 
 **Pendientes antes de publicar:** número de WhatsApp corporativo y número de la dirección del taller (en `lib/site.js`).

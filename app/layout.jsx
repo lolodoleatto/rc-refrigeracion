@@ -20,10 +20,14 @@ export const metadata = {
   },
 };
 
-const revealScript = `(function(){var d=document.documentElement;d.classList.add('js');
-if(!('IntersectionObserver' in window)){d.classList.remove('js');return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px',threshold:0.08});
-document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});})();`;
+// Solo prepara la página para las animaciones de entrada (oculta los [data-reveal]).
+// Las revela ScrollEffects.jsx cuando React ya cargó: si se marcaran acá, antes de React,
+// el HTML no coincidiría con lo que React espera (error de hidratación).
+// Respaldo: si React no arrancó en 4 s, se muestra todo sin animación.
+const revealScript = `(function(){var d=document.documentElement;
+if(!('IntersectionObserver' in window))return;
+d.classList.add('js');
+setTimeout(function(){if(!d.hasAttribute('data-ready'))d.classList.remove('js');},4000);})();`;
 
 export const viewport = { themeColor: "#0b1b2b" };
 
