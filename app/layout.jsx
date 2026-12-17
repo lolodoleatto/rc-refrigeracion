@@ -14,7 +14,8 @@ export const metadata = {
   openGraph: {
     title: "RC Refrigeración Industrial",
     description: "Montaje de frío industrial con amoníaco. Desde 2001, en todo el país.",
-    images: ["/img/hero-canerias-techo.webp"],
+    // JPG 1200x630: el tamaño estándar y un formato que WhatsApp y redes muestran siempre
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RC Refrigeración Industrial · Montaje de frío industrial" }],
     locale: "es_AR",
     type: "website",
   },
