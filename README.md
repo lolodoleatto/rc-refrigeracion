@@ -22,7 +22,7 @@ Sitio hecho con **Next.js (React)**, exportado como página estática.
 | Logo                                     | `public/logo*.png`, `components/Logo.jsx` |
 | Fotos                                    | `public/img/`              |
 
-**Pendientes antes de publicar:** número de WhatsApp corporativo y número de la dirección del taller (en `lib/site.js`).
+**Pendiente:** número de la dirección del taller (en `lib/site.js`).
 
 ## Publicar en Vercel (recomendado, gratis)
 

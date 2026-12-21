@@ -139,7 +139,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero__inner { position: relative; will-change: translate, opacity; padding-top: clamp(80px, 12vw, 150px); padding-bottom: clamp(80px, 12vw, 150px); }
 .hero__title {
-  font: 800 clamp(38px, 5.6vw, 64px)/1.04 var(--f-title); text-transform: uppercase; letter-spacing: -.005em;
+  font: 800 clamp(30px, 9vw, 64px)/1.04 var(--f-title); text-transform: uppercase; overflow-wrap: break-word; letter-spacing: -.005em;
   animation: up .8s ease both;
 }
 .hero__sub { margin-top: 26px; font: 500 20px var(--f-title); animation: up .8s .1s ease both; }
@@ -184,8 +184,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mini__arrow { color: var(--blue); }
 .mini h3 { font: 700 19px/1.25 var(--f-title); margin-top: 14px; }
 .mini p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
-.aside-note { margin: 40px auto 0; text-align: center; color: var(--muted); max-width: 60ch; }
-.aside-note b { color: var(--text); }
 
 /* ===================== BANNER CÁPSULA ===================== */
 .band { padding: 20px 0 clamp(60px, 8vw, 100px); }
@@ -212,16 +210,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .why__cards p { margin-top: 12px; font-size: 17px; }
 .why__cards article:hover { background: var(--blue); color: #fff; }
 .why__cards article:hover svg { color: #fff; }
-
-/* ===================== CÓMO TRABAJAMOS ===================== */
-.detail { background: var(--dark); color: #fff; padding: clamp(72px, 9vw, 120px) 0; }
-.detail__grid { display: grid; gap: 40px; align-items: center; }
-.detail__photo { border-radius: var(--r-lg); overflow: hidden; }
-.detail__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.detail__list { display: grid; gap: 18px; margin-top: 30px; }
-.detail__list li { display: flex; gap: 14px; color: rgba(255,255,255,.82); }
-.detail__list svg { color: var(--sky); flex: none; margin-top: 2px; }
-.detail__list b { color: #fff; }
+/* why y stats quedaron seguidas (las dos blancas): menos aire entre ellas */
+.why + .stats { padding-top: 0; }
+.why__practices { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
+.why__label { font: 700 14px var(--f-title); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+.why__practices ul { display: grid; gap: 18px 32px; margin-top: 22px; }
+.why__practices li { display: flex; gap: 12px; }
+.why__practices svg { color: var(--blue); flex: none; margin-top: 3px; }
+.why__practices p { font-size: 16px; color: var(--muted); }
+.why__practices b { color: var(--text); }
 
 /* ===================== NÚMEROS ===================== */
 .stats__grid { display: grid; gap: 40px; align-items: center; }
@@ -345,6 +342,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .works__alt { display: block; }
   .form__row { grid-template-columns: 1fr 1fr; }
   .timeline { grid-template-columns: repeat(2, 1fr); }
+  .why__practices ul { grid-template-columns: repeat(2, 1fr); }
   .capsule { grid-template-columns: 1.2fr 1fr; border-radius: 200px 48px 48px 200px; }
   .capsule__text { padding: 56px 40px 56px clamp(72px, 9vw, 120px); }
   .capsule__img { clip-path: ellipse(85% 120% at 100% 50%); }
@@ -359,7 +357,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .minis { grid-template-columns: repeat(4, 1fr); }
   .why__grid { grid-template-columns: 1fr 2.2fr; gap: 48px; }
   .why__cards { grid-template-columns: repeat(3, 1fr); }
-  .detail__grid { grid-template-columns: 1fr 1fr; gap: 72px; }
+  .why__practices ul { grid-template-columns: repeat(3, 1fr); }
   .stats__grid { grid-template-columns: 1fr 1.1fr; gap: 64px; }
   .products { grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
   .timeline { grid-template-columns: repeat(3, 1fr); }

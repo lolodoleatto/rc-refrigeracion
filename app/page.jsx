@@ -24,8 +24,8 @@ export default function Home() {
           <div className="hero__shade" />
           <div className="container hero__inner">
             <h1 className="hero__title">
-              Montaje de frío
-              <br /> industrial
+              Soluciones de
+              <br /> refrigeración industrial
             </h1>
             <p className="hero__sub">Podemos resolver tus necesidades de:</p>
             <ul className="hero__checks">
@@ -63,11 +63,6 @@ export default function Home() {
                 </article>
               ))}
             </div>
-
-            <p className="aside-note" data-reveal>
-              Trabajamos con amoníaco y refrigerantes industriales. <b>No hacemos freón:</b> es para uso comercial y
-              en una planta grande no rinde.
-            </p>
           </div>
         </section>
 
@@ -77,7 +72,7 @@ export default function Home() {
             <div className="capsule" data-reveal="zoom">
               <div className="capsule__text">
                 <h2>
-                  Somos ESPECIALISTAS<br /> en <b>compresores BMC y Mycom</b>
+                  Somos ESPECIALISTAS<br /> en <b>compresores VMC y Mycom</b>
                 </h2>
                 <p>
                   Venta de equipos <span className="hl">nuevos y reparados</span>, repuestos y{" "}
@@ -96,7 +91,8 @@ export default function Home() {
 
         {/* ======================= POR QUÉ RC ======================= */}
         <section className="section why">
-          <div className="container why__grid">
+          <div className="container">
+          <div className="why__grid">
             <h2 className="title" data-reveal="left">
               ¿Por qué <b>elegir</b>
               <br />
@@ -117,39 +113,31 @@ export default function Home() {
               </article>
             </div>
           </div>
-        </section>
 
-        {/* ======================= CÓMO TRABAJAMOS ======================= */}
-        <section className="detail">
-          <div className="container detail__grid">
-            <div className="detail__photo" data-reveal="img" data-parallax>
-              <img src="/img/taller-soldadura.webp" alt="Soldador del equipo de RC trabajando en el taller" loading="lazy" />
-            </div>
-            <div className="detail__body" data-reveal="right">
-              <h2 className="title title--light">
-                Lo que no se ve <b>es lo que más dura</b>
-              </h2>
-              <ul className="detail__list" data-reveal="stagger">
-                <li style={{ "--i": 0 }}>
-                  <CheckIcon />
-                  <div><b>Soldadura con argón</b> por dentro y por fuera del caño, para que no se formen poros ni suciedad.</div>
-                </li>
-                <li style={{ "--i": 1 }}>
-                  <CheckIcon />
-                  <div><b>Barrido con aire</b> de toda la cañería antes de habilitar. La mugre del montaje no llega al compresor.</div>
-                </li>
-                <li style={{ "--i": 2 }}>
-                  <CheckIcon />
-                  <div><b>Control del aceite</b> en cada service. Si hay desgaste, te lo advertimos a tiempo.</div>
-                </li>
-                <li style={{ "--i": 3 }}>
-                  <CheckIcon />
-                  <div><b>Soldadura certificada</b> con radiografía, renovada cada 6 meses.</div>
-                </li>
-                <li style={{ "--i": 4 }}>
-                  <CheckIcon />
-                  <div><b>Higiene y seguridad</b> según el reglamento de cada planta, con estudios psicofísicos del personal al día.</div>
-                </li>
+            {/* Cómo trabajamos (antes era una sección aparte) */}
+            <div className="why__practices">
+              <h3 className="why__label" data-reveal>Así trabajamos en cada obra</h3>
+              <ul data-reveal="stagger">
+              <li style={{ "--i": 0 }}>
+                <CheckIcon />
+                <p><b>Soldadura con argón</b> por dentro y por fuera del caño, para que no se formen poros ni suciedad.</p>
+              </li>
+              <li style={{ "--i": 1 }}>
+                <CheckIcon />
+                <p><b>Barrido con aire</b> de toda la cañería antes de habilitar. La mugre del montaje no llega al compresor.</p>
+              </li>
+              <li style={{ "--i": 2 }}>
+                <CheckIcon />
+                <p><b>Control del aceite</b> en cada service. Si hay desgaste, te lo advertimos a tiempo.</p>
+              </li>
+              <li style={{ "--i": 3 }}>
+                <CheckIcon />
+                <p><b>Soldadura certificada</b> con radiografía, renovada cada 6 meses.</p>
+              </li>
+              <li style={{ "--i": 4 }}>
+                <CheckIcon />
+                <p><b>Higiene y seguridad</b> según el reglamento de cada planta, con estudios psicofísicos del personal al día.</p>
+              </li>
               </ul>
             </div>
           </div>

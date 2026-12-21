@@ -8,14 +8,14 @@ import "@fontsource/red-hat-text/latin-700.css";
 import "./globals.css";
 
 export const metadata = {
-  title: "RC Refrigeración Industrial | Montaje de frío industrial con amoníaco",
+  title: "RC Refrigeración Industrial | Soluciones de refrigeración industrial",
   description:
-    "Instalación y montaje de frío industrial con amoníaco, salas de máquinas, cañerías, aislación y mantenimiento de compresores BMC y Mycom. Desde 2001, en todo el país.",
+    "Instalación y montaje de frío industrial con amoníaco, salas de máquinas, cañerías, aislación y mantenimiento de compresores VMC y Mycom. Desde 2001, en todo el país.",
   openGraph: {
     title: "RC Refrigeración Industrial",
-    description: "Montaje de frío industrial con amoníaco. Desde 2001, en todo el país.",
+    description: "Soluciones de refrigeración industrial con amoníaco. Desde 2001, en todo el país.",
     // JPG 1200x630: el tamaño estándar y un formato que WhatsApp y redes muestran siempre
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RC Refrigeración Industrial · Montaje de frío industrial" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RC Refrigeración Industrial · Soluciones de refrigeración industrial" }],
     locale: "es_AR",
     type: "website",
   },
