@@ -116,7 +116,6 @@ export default function Home() {
 
             {/* Cómo trabajamos (antes era una sección aparte) */}
             <div className="why__practices">
-              <h3 className="why__label" data-reveal>Así trabajamos en cada obra</h3>
               <ul data-reveal="stagger">
               <li style={{ "--i": 0 }}>
                 <CheckIcon />

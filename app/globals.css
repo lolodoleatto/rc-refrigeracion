@@ -213,8 +213,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* why y stats quedaron seguidas (las dos blancas): menos aire entre ellas */
 .why + .stats { padding-top: 0; }
 .why__practices { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
-.why__label { font: 700 14px var(--f-title); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
-.why__practices ul { display: grid; gap: 18px 32px; margin-top: 22px; }
+.why__practices ul { display: grid; gap: 18px 32px; }
 .why__practices li { display: flex; gap: 12px; }
 .why__practices svg { color: var(--blue); flex: none; margin-top: 3px; }
 .why__practices p { font-size: 16px; color: var(--muted); }
